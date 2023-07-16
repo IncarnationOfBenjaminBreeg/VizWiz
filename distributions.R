@@ -1,8 +1,11 @@
+# distributions.R
+
 library(scales)
 library(data.table)
 library(ggplot2)
 library(dplyr)
 library(ggpattern)
+library(tidyr)
 
 ####GENERATE DATA FOR YOUR DISTRIBUTION###
 generate_dataframe <- function(n, start_time, end_time, labels, elapsed_interval, success_prob) {
@@ -230,7 +233,7 @@ distrib_compar <- function(data_orig,
   fill_values <- setNames(c(bar_color, rgb(1, 1, 1, 0)), c(data_orig_name, data_compar_name))
   
   #CHART
-  distrib_comparison <- ggplot(combined_data, aes(bin + bin_size/2, n / sum(n)), fill = type) +
+  distrib_comparison <- ggplot(combined_data, aes(bin + bin_size/2, n / sum(n))) +
     geom_col(aes(fill = type),
              data = subset(combined_data, type == data_orig_name),
              color = bar_border) +

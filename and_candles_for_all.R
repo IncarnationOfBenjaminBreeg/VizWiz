@@ -1,3 +1,5 @@
+# and_candles_for_all.R
+
 library(ggplot2)
 library(tidyr)
 library(dplyr)
@@ -424,13 +426,13 @@ generate_charts_for_all_groups <- function(data, config, legend_chart) {
 ### EXECUTION ###
 data <- generate_sample_data(
   n = 10000,
-  start_time = "2024-01-01 00:00:00",
-  end_time = "2024-01-01 01:00:00",
+  start_time = "2022-01-01 00:00:00",
+  end_time = "2022-01-01 01:00:00",
   labels = c("Type1", "Type2", "Type3"),
-  elapsed_interval = c(100, 1000),
+  elapsed_interval = c(100, 10000),
   success_prob = 0.8,
   outlier_prob = 0.05,
-  outlier_range = c(15000, 30000)
+  outlier_range = c(11000, 30000)
 )
 
 legend_chart <- create_legend_chart(config)
